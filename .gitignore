@@ -24,3 +24,9 @@ data/
 uploads/
 output/
 private/
+
+# 本机访谈和客户下载件，仅保留 examples 内的虚构材料
+本机访谈-*.json
+*_试点提案_v*.pdf
+!examples/样例报告/*.pdf
+*_完整记录.json

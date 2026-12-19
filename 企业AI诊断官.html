@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>企业 AI 诊断官 · 从老板的一件事开始</title>
+<title>企业 AI 诊断官 · 旧版档案</title>
 <style>
 :root{--bg:#f3f5f1;--ink:#132f2e;--muted:#526765;--teal:#00695b;--deep:#103c39;--line:#dae3de;--light:#e3f4eb;--peach:#fbecd6;--orange:#ef783d}
 *{box-sizing:border-box}html{scroll-padding-top:95px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
@@ -53,7 +53,7 @@ main{padding-top:14px}.hero{padding:21px 25px;margin-bottom:14px}.hero h1{font-s
 <body><header><div class="wrap between"><div class="logo"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="0" width="40" height="40" rx="12" fill="#0c5147"/><path d="M10 13h12m-12 7h20M10 27h8" stroke="#cefcde" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="12" r="3" fill="#ffac69"/></svg>企业 AI 诊断官</div><div class="row"><span class="meta desktop"><i class="dot"></i>本机分析 · 无需登录</span><button id="archives" disabled>历史记录</button><button id="reset" disabled>新诊断 ＋</button></div></div></header>
 <div id="savebar" class="wrap between"><span id="stamp" role="status" data-state="wait">正在读取本机记录…</span><div class="row"><span id="recordStats"></span><button class="link" id="backup">备份本次</button></div></div>
 <div class="wrap" role="alert" id="feedback"></div>
-<main id="app"></main>
+<div class="wrap" style="padding:12px 0">旧版档案入口　·　原记录仍保存在原浏览器。<a style="color:inherit;text-decoration:underline" href="https://clinsons-cloud.github.io/saig-31-ai-diagnosis/" target="_blank" rel="noopener noreferrer">打开新版专家销售工作台 ↗</a></div><main id="app"></main>
 <input id="papers" type="file" multiple accept=".pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" aria-label="选择企业资料">
 <input id="restoreFile" type="file" accept=".json,application/json" aria-label="选择诊断备份">
 <dialog id="recover" aria-labelledby="histTitle"><div class="panel"><div class="cap"><h2 id="histTitle">本机历史记录</h2><button data-close>关闭</button></div>
@@ -327,7 +327,7 @@ function report(restored=false){
  const kicker=origin()+'　/　'+rows.length+' 问　/　'+(sample<0?'访谈至出报告 '+duration(frozen):'示例回放，不计实测时间')
  const tabs='<nav><div class="row"><a href="#now">现状</a><a href="#ideas">三项建议</a><a href="#price">费用</a><a href="#team">交接</a></div><div class="row"><button id="back">回看与修改</button><button class="primary" id="pdf">下载 PDF ↓</button></div></nav>'
  const A='<section class="summary"><div class="label">'+esc(company())+'　·　'+kicker+'</div><h1>先试「'+c.name+'」</h1><p>'+esc(d.next)+'</p><div class="facts">'+[['推进方式',d.title],['首项工期',c.days],['首项预算',c.fee],['当前范围',c.scope]].map(([n,v])=>'<div><span>'+n+'</span><b>'+v+'</b></div>').join('')+'</div></section><div id="notice" role="status"></div>'
- const B='<article id="now"><div class="label">01　/　企业现状</div><h2>为什么先做这一项？</h2><div class="twocol"><div>'+[0,1,2,3,4].map(k=>slot(topics[k],short(d.pick(k),76))).join('')+'</div><div class="issue"><small>老板分身 · 首次交代示例</small><p class="speak">“'+c.cmd+'”</p><b>分身交来的第一条清单 · 假设示例</b><p class="under">'+c.example+'</p><p class="under"><b>您只需纠正一条规则</b><br>'+c.rule+'</p></div></div><p class="note">'+esc(c.reason)+'。'+c.change+'。'+esc(d.gate)+'</p>'+(d.alert?'<p class="note warning">'+judgement+'</p>':'')+'</article>'
+ const B='<article id="now"><div class="label">01　/　企业现状</div><h2>为什么先做这一项？</h2><div class="twocol"><div>'+[0,1,2,3,4].map(k=>slot(topics[k],short(d.pick(k),76))).join('')+'</div><div class="issue"><small>老板个人助理 · 首次交代示例</small><p class="speak">“'+c.cmd+'”</p><b>分身交来的第一条清单 · 假设示例</b><p class="under">'+c.example+'</p><p class="under"><b>您只需纠正一条规则</b><br>'+c.rule+'</p></div></div><p class="note">'+esc(c.reason)+'。'+c.change+'。'+esc(d.gate)+'</p>'+(d.alert?'<p class="note warning">'+judgement+'</p>':'')+'</article>'
  const C='<article id="ideas"><div class="label">02　/　项目排序</div><h2>三个切入点，一次只试一项</h2><div class="trio">'+d.cards.map((a,i)=>'<section class="box"><div class="label">0'+(i+1)+'　'+ord[i]+'</div><h3>'+a.name+'</h3><div class="inline">'+a.types.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div><p><b>依据</b>　'+esc(short(i===0?d.evidence:d.pick(i===1?2:5),40))+'</p><p>'+a.reason+'。'+a.change+'</p><p><b>交付</b>　'+a.role+'准备'+a.source+'。'+a.action+'</p><p><b>复核</b>　'+a.review+'</p><p><b>怎么验</b>　'+a.check+'</p><div class="money"><b>'+a.days+'　'+a.fee+'</b></div></section>').join('')+'</div><p class="tiny under">先查现成工具。固定计算交给表格，语义理解和例外提示交给 AI。上面是拟议的岗位分工，需按实际授权确认。</p></article>'
  const D='<article id="price"><div class="label">03　/　工期与报价</div><h2>按人天复算试点费用</h2><p>'+sourceText+'</p><div class="under">'+d.cards.map(a=>'<div class="costrow"><div><b>'+a.name+'</b><br><small>'+a.days+'</small></div><div>'+a.tasks+'<br><small>'+a.w+' × 3,000 元/人天</small></div><strong>'+a.fee+'</strong></div>').join('')+'</div><p class="note">首轮预算　'+esc(short(d.pick(9),38))+'　·　'+d.budget+'</p><p class="tiny">'+limits+'</p><p class="tiny under">公开参考　<a href="https://www.ding.cn/center/791351.html" target="_blank" rel="noreferrer">典铭云赛 · 中小企业 FDE 服务商报价（2026-11-28）</a>　<a href="https://agent.shataojin.net/zntkfdsq.html" target="_blank" rel="noreferrer">武汉业务定制型智能体 7,800 元起</a>　<a href="https://www.weiso.net/service-ai.html" target="_blank" rel="noreferrer">武汉 AI 应用 15,000 元起</a>。后两项只作项目级对照。</p></article>'
  const E='<article id="team"><div class="label">04　/　从老板到团队</div><h2>'+d.title+'</h2><div class="twocol"><div>'+slot('谁来试',d.lead)+slot('准备资料',d.pick(5))+slot('谁拍板',d.pick(8))+slot('接手标准',d.goal)+'</div><div><p>'+d.path+'</p><p class="under">'+d.protect+'</p></div></div><p class="note">'+scale+'</p><p class="tiny">'+privacy+' '+judgement+'</p><p class="under">'+esc(d.gap)+'</p><details><summary>查看访谈依据或修改回答</summary>'+history()+'</details>'+detail+'</article>'
@@ -771,7 +771,7 @@ async function makePdf(d,kicker){
  line(d.top.days+'     '+d.top.fee,490,216,16,teal,true)
  para(d.next,62,251,688,17,25,ink,false,3)
  line('推进方式    '+d.title+'     ·     '+d.top.scope,62,319,15,teal,true)
- line('老板分身    /    第一条决策清单示例',44,378,20,teal,true)
+ line('老板个人助理    /    第一条决策清单示例',44,378,20,teal,true)
  line('“'+d.top.cmd+'”',44,411,19,ink,true)
  line(d.top.example,44,441,16)
  line('您来定规则    '+d.rule,44,470,16,teal)
