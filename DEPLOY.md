@@ -1,14 +1,14 @@
 # 31 号企业 AI 诊断官 · 部署与交接
 
-[匿名入口](https://clinsons-cloud.github.io/saig-31-ai-diagnosis/) · [源码仓库](https://github.com/clinsons-cloud/saig-31-ai-diagnosis)
+[本机工作台](http://127.0.0.1:8831/) · [源码仓库](https://github.com/clinsons-cloud/saig-31-ai-diagnosis)
 
-程序依据 [0b5d35a · 2026-12-19 17:47:56 北京时间](https://github.com/clinsons-cloud/saig-31-ai-diagnosis/commit/0b5d35a68a5602908d0bf721085f7705fcd8ef53)。交付仓库 main 补齐了 [验收材料](examples/)，程序、前端、后台和部署脚本与此版本一致。交接时用 `git log -1 --format="%H %ci"` 留下收到的完整版本记录。
+程序依据 [0b5d35a · 2026-12-19 17:47:56 北京时间](https://github.com/clinsons-cloud/saig-31-ai-diagnosis/commit/0b5d35a68a5602908d0bf721085f7705fcd8ef53)。当前前端、后台和启动脚本沿用该程序版本。交接时用 `git log -1 --format="%H %ci"` 留下收到的完整版本记录。
 
 ## 启动
 
 1. 交接人核实获准版本。在 GitHub 对应提交页下载完整源码，或用 `git rev-parse HEAD` 记录所在提交。版本和时间以该提交链接为准。不要把旧单文件当作新版入口。
 2. 解压到独立目录。安装 Python 3.9+，推荐使用最新 Chrome。无需 npm 安装或第三方 Python 包。执行 `bash deploy.sh` 或 `./deploy.sh 8831`，看到本机 URL、存储模式及模型配置提示后访问 http://127.0.0.1:8831/ 。换端口请同步更改地址。
-3. 访问 `/api/health` 应返回应用标识 saig31。控制台可见启动、主页访问和辅助接口状态，不记问答和客户名。前端为 docs，Python 后台为 backend，访谈库为浏览器 IndexedDB。GitHub Pages 仅从 main 的 docs 发布静态前端，公共版依靠浏览器规则完整运行。
+3. 访问 `/api/health` 应返回应用标识 saig31。控制台可见启动、主页访问和辅助接口状态，不记问答和客户名。前端为 docs，Python 后台为 backend，访谈库为浏览器 IndexedDB。浏览器规则可独立完成访谈和报告。
 4. 本机模型为可选项。只在私有环境设置 SAIG_API_KEY，或通过 SAIG_ENV_FILE 指向站点目录之外、仅本人可读的 .env，字段见空白模板。仅使用赛事批准的网关。不要把配置、客户资料和导出包放进 docs 或 Git。开启后在本机提案中点「请本机后台辅助判断」。请求中只有四个分类字段。固定边界和规则提示不代表模型实调成功。
 5. 关闭服务用 Ctrl+C。回退时保留原目录与备份，另取已验证版本在同一地址启动。新旧工具使用独立档案，旧档案请在原入口和原浏览器打开。新版备份仅用于本版导入，导入后签约凭据需重新核实。更换来源或端口时，数据不会自动迁移。
 
