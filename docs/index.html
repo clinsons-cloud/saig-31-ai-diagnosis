@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>企业 AI 诊断官 · 专家销售工作台</title><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><div class="wrap between"><button class="brand row" data-act="home" aria-label="回到工作台"><span class="mark"><svg viewBox="0 0 32 32" width="29" height="29" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 16v4M10 10v13M16 5v22M22 9v13M28 13v4"/></svg></span>企业 AI 诊断官</button>
+<div class="row"><small id="mode">本机规则</small><button data-act="history" id="history">访谈档案</button><button id="theme" data-act="theme">深色</button></div></div></header>
+<div id="status" role="status" aria-live="polite"></div>
+<main class="wrap" id="view"><p>正在读取本机访谈档案…</p></main>
+<dialog id="drawer"><div class="between"><h2 id="drawerTitle"></h2><button data-act="hide">关闭</button></div><div id="drawerBody"></div></dialog>
+<input id="upload" type="file" multiple accept=".pdf,.docx,.doc" hidden><input id="restore" type="file" accept=".json" hidden>
+<footer class="wrap between"><span>仅用虚构或已获授权的资料 · 不承诺收益数字</span><span id="saveState">本机存档</span></footer>
+<script src="./diagnosis.js"></script><script src="./records.js"></script><script src="./proposal.js"></script><script src="./app.js"></script></body></html>
