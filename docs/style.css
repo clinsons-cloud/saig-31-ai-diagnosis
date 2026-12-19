@@ -12,7 +12,7 @@ small,.small{color:var(--minor);font-size:13px;line-height:1.7}.sub{color:var(--
 .wrap{width:min(1140px,92%);margin:auto}.between,.row,.cluster,.brand{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.cluster{flex-wrap:wrap}.stack{display:grid;gap:14px}.stack>*{min-width:0}
 header{background:var(--card);border-bottom:1px solid var(--line)}header .wrap{min-height:74px}.brand,.brand:hover{padding:0;border:0;background:none;color:var(--fg);font-size:19px;font-weight:700}.mark{display:grid;place-items:center;border-radius:12px;width:39px;height:39px;background:var(--paper);color:var(--lemon)}
 footer{border-top:1px solid var(--line);padding:19px 0 25px;color:var(--minor);font-size:13px}
-#status{position:fixed;z-index:10;top:10px;left:50%;transform:translateX(-50%);border-radius:12px;padding:11px 18px;background:var(--fg);color:var(--bg);max-width:94%;box-shadow:0 5px 22px #132e3426;font-size:14px}
+#status{position:fixed;pointer-events:none;z-index:10;bottom:16px;left:50%;transform:translateX(-50%);border-radius:12px;padding:11px 18px;background:var(--fg);color:var(--bg);max-width:94%;box-shadow:0 5px 22px #132e3426;font-size:14px}
 #status:empty{display:none}
 #view{padding:30px 0 44px;min-height:78vh}
 .hero{background:var(--paper);color:#fff;display:grid;grid-template-columns:1.32fr 1fr;align-items:center;padding:36px 44px;gap:24px;border-radius:22px;overflow:hidden}
@@ -28,6 +28,7 @@ footer{border-top:1px solid var(--line);padding:19px 0 25px;color:var(--minor);f
 .intro{padding:18px 0 4px}.resume{padding:12px 19px;background:var(--tint);border-radius:13px;margin-bottom:15px}
 .bar{margin-bottom:18px}.clock{font:650 18px/1.5 ui-monospace,monospace;color:var(--ink)}.late{color:var(--danger)}
 .meter{display:flex;gap:5px;margin:16px 0 28px}.meter i{height:5px;flex:1;background:var(--line);border-radius:5px}.meter .hit{background:var(--ink)}.meter .here{background:#cfa050}
+a{color:var(--ink);text-underline-offset:3px}
 #query{font-size:clamp(22px,2vw,27px);line-height:1.48}
 .chips{gap:8px;margin:17px 0}.chips button{color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--tint)}
 .mt{margin-top:16px}.mt2{margin-top:23px}.box{background:var(--tint);border:none;padding:18px}.box.warn{background:var(--warm)}

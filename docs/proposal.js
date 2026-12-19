@@ -15,7 +15,7 @@ async function makePdf(d,kicker,companyName){
  function para(s,x,t,w,z=16,step=24,color=ink,b=false,lim=3){
  font(z,b);let buf='',n=1
  for(const ch of String(s)){
- if(ctx.measureText(buf+ch).width>w-3){
+ if(ctx.measureText(buf+ch).width>w-10&&!/^[。，、；：！？）》”）]$/.test(ch)){
  if(n===lim){buf=buf.slice(0,-1)+'…';break}
  line(buf,x,t,z,color,b);buf='';t+=step;n++
  }buf+=ch
@@ -40,11 +40,13 @@ async function makePdf(d,kicker,companyName){
  line(d.first.price,550,215,18,teal,true);
  para(d.reason,62,250,690,17,25,ink,false,2);
  line(d.x.label+'    ·    '+d.role+'    ·    '+d.s[3],62,313,16,teal,true);
- section(380,'来电目标   /   问答 2–3',d.evidence.slice(1,3).join(' · ')||'待补充');
- section(515,'当前用法与支持   /   问答 4–5',(d.evidence.slice(3,5).join(' · ')||'待核')+'。'+d.stage);
- section(650,'最近一笔业务   /   问答 6',d.evidence[5]||'尚待核实具体业务记录');
- section(785,'相近行业演练   ·   虚构情境，不代表客户实绩',d.x.scenario+d.handoff);
- section(925,'建议先看这些经营记录',d.x.metric+'。记录试用前后同类业务的实际情况，不预设结果。');
+ section(373,'来电目标   /   问答 2–3',d.evidence.slice(1,3).join(' · ')||'待补充');
+ section(493,'当前用法与支持   /   问答 4–5',d.evidence.slice(3,5).join(' · ')||'待核');
+ section(613,'最近一笔业务   /   问答 6',d.evidence[5]||'尚待核实具体业务记录');
+ section(733,'相近行业演练   ·   虚构情境，不代表客户实绩',d.x.scenario+d.handoff);
+ section(853,'公开实践   /   '+d.reference[0]+'   ·   非我方客户案例',d.reference[1]);
+ line(d.reference[2],46,949,14,teal);
+ section(993,'建议先看这些经营记录',d.x.metric+'。试用前后按同类业务核对，不预设结果。');
  finish();
  page(2,'三项可独立选择的智能体建议');
  d.items.forEach((t,i)=>{
@@ -60,12 +62,12 @@ async function makePdf(d,kicker,companyName){
  finish();
  page(3,'试用、实施预算与确认事项');
  section(207,'从通用样张开始',d.s[4]+' 先用通用模板核一件事，再按实际使用中的改动安排现场实施工程师（FDE）调整，换一个人复验。');
- section(342,'资料与权限   /   问答 7',d.blocked?'仅限虚构材料。未取得资料授权，不使用企业原件。':'仅用获准样本。录音须相关各方事先明确同意，优先使用脱敏笔记。报价、签约与外发由人确认。');
+ section(342,'资料与权限   /   问答 7',d.blocked?'仅限虚构材料。未取得资料授权，不使用企业原件。':'仅用获准的脱敏样本。录音先征得各方同意，报价、签约与外发由人确认。');
  section(471,'试点条件   /   问答 8–9',d.gate+' 费用均为测算，正式范围与签约权限需双方书面确认。');
  section(606,'预算计算   ·   武汉单项试点', '按一名 FDE 全时投入，资料与授权齐备后每人天按含税预算 3,000 元计算。每项独立估算，低端为单模板，上限含例外复测。审批等待另排。');
  section(746,'价格参照与不含项','典铭云赛《中小企业 FDE 服务商报价》2026-11-28，标准实施 3,000–5,000 元/天，取低端。非武汉成交均价。额外用量、差旅、集成和长期维护另估。');
  line('www.ding.cn/center/791351.html',46,857,14,teal);
- section(910,'建议的下一步   ·   以双方确认为准',d.next);
+ section(910,'首项交付与下一步   ·   以双方确认为准',d.scope+'。'+d.next);
  finish()
 
  // 图层保留原样排版，Unicode 文字层供离线检索和复制

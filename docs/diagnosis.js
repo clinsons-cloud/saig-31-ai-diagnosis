@@ -54,9 +54,10 @@ function cleanClaim(v=''){
  const x=String(v).normalize('NFKC').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,' ').trim();
  if(/https?:\/\/|Bearer |api[_-]?key|sk-[a-zA-Z0-9]|password|私钥|密钥|口令/i.test(x))return '含敏感信息，未引用';
  const flat=x.replace(/[^\p{L}\p{N}%]/gu,'');
+ if(/(?:[0-9零一二两三四五六七八九十百千万亿半几]+(?:余|来|多|个)?(?:万|亿|千|百|元|成|倍|件|人天|人力|小时|分钟|单|家|套|笔|名|位|人|个点|点|块|美金|美元|人民币)|[¥￥$]\s*\d)/.test(x))return '经营预期需试点实测，暂不作数值判断';
  if(/回本|保本|回收期|保证|稳赚|节省|省下|省钱|节约|多卖|多签|多收|翻倍|翻番|多赚|盈利|收益|节支|赚|省掉|多拿|少花|少付|少交|少雇|省去|收回|省人|少用|提高|提升|降低|下降|增长|增收|降本|增效|涨幅|减半|减员|裁员|返利|倍增|利润|减掉|收回|创收|回报|百分之|%|roi|必成|营收|翻[两一二三四五六七八九十0-9]|翻番|提效|节时|节约|节省|赚|省钱|保底|必拿|倍数|成本降|缩减|百分|变现|包赚|缩短|少招|额外收入|多成交|新增订单|多出|减少|省时|省人|降低|翻[一二三四五六七八九十]|省[0-9一二三四五六七八九十]|(?:万|元|倍|单|天)[以起到赚]|收入.*[0-9一二三四五六七八九]|[0-9]折/i.test(flat))
    return '经营预期需试点实测，暂不作数值判断';
- return x.replace(/\b1[3-9]\d{9}\b|[\w.+-]+@[\w.-]+|\b\d{15,}\b/g,'[已隐藏]');
+ return x.replace(/,(?=[\u4e00-\u9fff])/g,'，').replace(/\b1[3-9]\d{9}\b|[\w.+-]+@[\w.-]+|\b\d{15,}\b/g,'[已隐藏]');
 }
 function budget(s=''){
  if(/未|待|不清|不知道|不便|未知|另|不确|区间/.test(s))return null;
@@ -66,10 +67,11 @@ function budget(s=''){
 function terms(a){
  const auth=a[6]||'',sig=a[7]||'',cap=budget(a[8]);
  const empty=s=>!s||/^(不确定|待确认|暂无|未知|略过|不清楚|没有|无|待核|不知道)$/.test(s.trim());
- const blocked=empty(auth)||/未获授权|暂未|没有许可|不方便|没获|不提供|未征得|没有.{0,4}授权|不能(?:用|提供|授权)|不许可|未授权|无授权|不允许|未获许可|不可用|没有资料|无权|拒绝|禁止使用|没授权|不授权|未经/.test(auth);
+ const positive=/已授权|经授权|获准|仅限本机的样表|双方已同意|允许使用|准许|有许可|已获许可|可(?:以)?(?:使用|提供|用|分享)|能(?:用|提供|使用)|同意使用|可在本机/.test(auth);
+ const blocked=empty(auth)||!positive||/未获授权|暂未|未同意|没有许可|不方便|没获|未征得|没有.{0,4}授权|不能(?:用|授权|使用)|不许可|未授权|无授权|不允许|未获许可|不可用|没有资料|无权|拒绝|禁止使用|没授权|不授权|未经|不想给|不愿|不可以使用|未获准|能否|待批准|不知道|尚未|还没有|未许可|不同意使用/.test(auth);
  const direct=!blocked&&!empty(sig)&&!/无权|没权|没有|不是|不能|需|报批|待定|不确定|待确认|不可以|不签|无签约|审批|比选/.test(sig)&&/本人.{0,4}(能签|有权|签约|可以签|拍板|决定)|我能签|我有.{0,3}签约权|我可以签|有(?:试点)?签约权|我签|我拍板|我决定/.test(sig);
  const noOwner=empty(a[4])||/没.{0,3}支持|未.{0,3}支持|没.{0,3}同意|不知情|仅口头|口头支持|尚未指定|还未确认|不支持|无支持|没时间|不配合|未同意|没决定|不愿/.test(a[4]||'');
- const noGo=/暂不|已拒绝|不要联系|先不|不考虑|不需要|不再|别联系|没兴趣|不用了|拒绝|先停/.test(a[9]||'');
+ const noGo=/暂不|暂缓|停止|不想|不方便|请勿|已拒绝|不要联系|先不|不考虑|不需要|不再|别联系|没兴趣|不用了|拒绝|先停/.test(a[9]||'');
  return {cap,blocked,direct,noOwner,noGo};
 }
 function closeAsk(a,r){
@@ -81,6 +83,28 @@ function closeAsk(a,r){
  return ['您愿意先确认一项试点的范围和预算吗？','可以约老板、业务负责人一起复核试点吗？','能定下第一位试用人和复盘时间吗？','能请预算负责人一起看一次团队试用吗？','可以约业务方一起线下看样比选吗？','能约上决策人一起看一份样例吗？'][r];
 }
 function won(f){return f?.stage==='已签订单'&&f.checked===true&&Boolean(f.proof?.trim())}
+const publicCases=[
+ [
+  "仲量联行 · 商业地产",
+  "仲量联行介绍了用 AI 分析租赁方案的做法。商场可先列出续租条件差异，让招商负责人核实。",
+  "https://www.jll.com/en-us/services/technology/artificial-intelligence"
+ ],
+ [
+  "Shopify · 电商运营",
+  "Shopify Sidekick 结合店铺数据协助商家处理运营任务。电商团队可先用脱敏询单，练习把例外写成验收用例。",
+  "https://www.shopify.com/sidekick"
+ ],
+ [
+  "宜家 · 家居零售",
+  "宜家提供按比例布置房间、预览商品的工具。灯具店可先用样图说明选择，再量房复核安装条件。",
+  "https://www.ikea.com/us/en/planners/"
+ ],
+ [
+  "客服岗位研究 · Generative AI at Work",
+  "一项客服辅助研究区分了新人与熟手。试用时建议分别检查两组人员的交接质量和遗漏。",
+  "https://arxiv.org/abs/2304.11771"
+ ]
+];
 const handoffs=[
  '演练样张 · A17 商户有意向，续签待核。招商主管在下次例会前核租期与面谈时间，租金条件交授权人。',
  '演练样张 · 咨询 E08 拆套装。运营核商品规则，研发复现跨班漏单，下一班回查顾客是否收到明确答复。',
@@ -102,11 +126,19 @@ function propose(a){
  const agent=/已.*智能体|有个人助理|每天用智能体/.test(a[3]||'')&&!/未|还没|没有/.test(a[3]||'');
  const verbal=/聊天|ChatGPT|网页|在线|对话/i.test(a[3]||'');
  const stage=agent?'已有智能体，先检验交接与例外':verbal?'目前主要靠在线对话，先验证能否持续使用企业资料':/有研发|程序员|技术/.test(a[3]||'')?'有开发能力，先把真实业务交接写成可复测任务':'先核对现有用法，从一笔具体业务起步';
+ const paper=!blocked&&/手写|纸质|纸单|纸本|拍照|纸票/.test(a[6]||'');
  const items=[
   make('老板个人助理','老板亲用，高管接手',blocked?'虚构经营例会记录':x.lead+'与一条老板认可的规则','老板直接试用通用个人助理，把获准资料整理成一张待决清单。老板亲手改一条判断标准，自己做成可复用流程，再交高管在下一次例会使用。','换一份材料，能复述老板定下的边界，缺依据列为待核，重大承诺退回授权人。',[[1,1],[1,2],[1,2]],agent?'复验已有助理交接给高管后能否稳定使用。':stage+'。'),
   make('销冠经验陪练',x.role+'与一线销售',blocked?'独立编写的销售对话':'获准脱敏的优秀销售纪要和一笔未推进的询问','把优秀销售的追问、异议和下一步整理成练习卡。新人复盘同类对话，'+x.sales+'。不自动联系客户。','换一名新人复述客户原话、遗漏条件和下一步。主管核对，未经同意的承诺不能出现。',[[1,1],[2,3],[1,2]],sale?'来电提到跟进断点。优先检查骨干怎么判断下一步。':'把跟进经验传给同事前，先验证是否有可复用的示例。'),
   make(x.third+'助手',x.role,blocked?'对应行业的虚构业务表':x.source,x.action,x.test,[[1,2],[2,3],[2,3]],'从'+x.sheet+'入手，把上游事实交给下一岗位复核。')
  ];
+ if(paper)for(const item of items){
+   item.days=item.days.map(n=>n+1);
+   item.fees=item.days.map(n=>n*3000);
+   item.price=item.fees.map(fees).join('–');
+   item.task+=' ＋ 纸单整理 1';
+   item.input='先由本人抄录并复核一张纸单，再用'+item.input;
+ }
  let pick=specialized&&industry!==3?2:sale?1:0;
  if(ir===0&&verbal&&!agent)pick=0;
  if(industry===1&&/研发|技术|工单/.test(a[5]||''))pick=2;
@@ -114,9 +146,18 @@ function propose(a){
  if(!a[5]||/待确认|未知/.test(a[5]))pick=0;
  const first=items[pick],low=cap!==null&&cap<first.fees[0],partial=!low&&cap!==null&&cap<first.fees[1];
  let gate=blocked?'当前资料未获明确授权，只用虚构演练，不接企业数据。':noOwner?'先约老板和业务方明确试点负责人，暂不采购。':low?'预算不足以覆盖首项下限，先做手工样张，暂停付费实施。':partial?'预算仅能覆盖较小范围。先锁定一种输入和费用上限，再签约。':cap===null?'预算待核，先核范围和付费上限。':!direct?'请有签约权的负责人复核范围和费用。':'可核对首项试点范围、交付物和正式订单。';
- const next=noGo?'按客户意愿暂停，未经同意不再联络。':blocked?'仅安排虚构样张演练，核对许可后再谈实施。':noOwner?'请一号位、业务和技术负责人共同看样，明确一位验收人。':low?'先用现有表格演练一单，保留问题清单供后续评估。':/演示|看样|先看|先试|试用/.test(a[9]||'')?'先确认演示时间和看样标准，现场核验后再决定是否采购。':/审批|内部|领导|待批|先报/.test(a[9]||'')?'提交一项范围明确的试点申请，约有决策权的人参加评审。':partial||cap===null?'先书面确认试点上限与不包含的内容，再决定是否签约。':direct?'请双方核准首项范围、费用上限和验收条件，确认后签署试点订单。':s[2];
+ const closing=a[9]||'';
+ const viewFirst=/演示|看样|先看|先试|试用|先用|看一|合适|想看|再签|参考|样板|案例/.test(closing);
+ const reviewFirst=/审批|内部|领导|待批|先报|请示|商量|考虑|比较/.test(closing);
+ const ready=!noGo&&!blocked&&!noOwner&&!low&&!partial&&cap!==null&&direct&&!viewFirst&&!reviewFirst&&/愿意确认|确认范围|可以签|同意签|现在签|可以定|同意下单|确认下单|签订|同意试点|签试点|签单|决定下单/.test(closing);
+ const next=noGo?'按客户意愿暂停，未经同意不再联络。':blocked?'仅安排虚构样张演练，核对许可后再谈实施。':noOwner?'请一号位、业务和技术负责人共同看样，明确一位验收人。':low?'先用现有表格演练一单，保留问题清单供后续评估。':viewFirst?'先确认看样时间和标准。用一张'+x.sheet+'演示，核验后再决定是否采购。':reviewFirst?'提交一项范围明确的试点申请，约有决策权的人参加评审。':partial||cap===null?'先书面确认试点上限与不包含的内容，再决定是否签约。':ready?'请双方核准首项范围、费用上限和验收条件，确认后签署试点订单。':direct?'先核实客户本次意愿，未经双方确认不进入签约。':s[2];
+ const scope=['交付一份带依据的经营待办，老板修订后由高管复验','交付一张销冠追问卡和一份新人复盘记录，由业务主管复验','交付一个可复用的'+x.sheet+'模板和异常清单，由'+x.role+'复验'][pick];
+ const pilot=first.name+' · '+first.days.join('–')+' 个工作日，'+first.price+'。先用一张'+x.sheet+'，'+scope+'。';
+ const closeLine=noGo?'谢谢您说明情况，我们先停在这里。':ready?'就按这一项试点，双方核对范围、费用和验收人后，今天可以落单吗？':next;
+ if(viewFirst&&!blocked&&!noOwner&&!low&&direct&&!partial&&cap!==null)gate='客户希望先看样。明确复核标准后再谈签约。';
+ if(reviewFirst&&!blocked&&!noOwner&&!low&&cap!==null)gate='客户需要内部评审，尚未确认采购。';
  if(noGo)gate='客户暂缓，本页只作备查。';
  const reason=pick===0?items[0].reason:pick===1?'最近一笔业务暴露跟进缺口。用一次新老销售对照，先看关键动作是否能复制。':'来电点出了具体交接障碍。优先拿一张'+x.sheet+'验证交接，再考虑系统集成。';
- return {industry,handoff:handoffs[industry],noOwner,partial,role:roles[ir],x,s,stage,gate,next,reason,pick,first,direct,items,evidence,cap,blocked,noGo,low};
+ return {reference:publicCases[industry],scope,pilot,closeLine,ready,industry,handoff:handoffs[industry],noOwner,partial,role:roles[ir],x,s,stage,gate,next,reason,pick,first,direct,items,evidence,cap,blocked,noGo,low};
 }
 if(typeof module!=='undefined')module.exports={roles,samples,question,propose,cleanClaim,won};

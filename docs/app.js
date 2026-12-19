@@ -101,7 +101,7 @@ function topBar(){
 }
 function coach(a){
  const d=propose(a);
- return '<aside class="coach"><span class="tag">仅销售可见　/　'+d.role+'</span><h3>'+d.s[3]+'</h3><p>'+d.s[1]+'</p><p class="line"><b class="lime">可以这样说</b><br>'+d.s[2]+'</p>'+
+ return '<aside class="coach"><span class="tag">仅销售可见　/　'+d.role+'</span><h3>'+d.s[3]+'</h3><p>'+d.s[1]+'</p><p class="line"><b class="lime">可以这样说</b><br>'+(a.length===10?d.closeLine:d.s[2])+'</p>'+
  (a.length>1?'<p class="line"><b class="lime">'+d.x.label+' · 虚构看样</b><br>'+d.x.scenario+'</p><p>'+d.handoff+'</p>':'')+
  (a.length>=6?'<p class="line">优先谈 '+d.first.name+'<br>'+d.first.price+' · '+d.first.days.join('–')+' 个工作日</p><small>'+d.gate+'</small>':'')+'</aside>';
 }
@@ -119,16 +119,17 @@ function proposal(){
  const story=d.x.scenario+d.x.demo;
  return '<div class="split"><div class="stack"><article class="panel"><span class="eyebrow">客户提案　/　'+d.x.label+'　·　'+d.role+'　·　'+rec.a.length+' 问</span>'+
  '<h2 class="mt">建议先试'+d.first.name+'</h2><p>'+h(d.reason)+'</p><div class="box mt"><div class="between"><strong>单项试点估算</strong><span class="price">'+d.first.price+'</span></div>'+d.first.days.join('–')+' 个工作日　·　'+h(d.gate)+'</div>'+
- '<h3 class="mt2">现状与依据</h3>'+[1,2,3,4,5].map(i=>'<p class="line"><span class="eyebrow">第 '+(i+1)+' 问　'+labels[i]+'　</span>'+h(d.evidence[i]||'待核实')+'</p>').join('')+
+ '<p class="mt"><b>首项交付　</b>'+h(d.scope)+'。</p><h3 class="mt2">现状与依据</h3>'+[1,2,3,4,5].map(i=>'<p class="line"><span class="eyebrow">第 '+(i+1)+' 问　'+labels[i]+'　</span>'+h(d.evidence[i]||'待核实')+'</p>').join('')+
  '<p class="mt"><b>建议观察　</b>'+d.x.metric+'。同类样本做前后对照，保留失败记录。</p><p class="mt"><b>'+d.s[3]+'　</b>'+d.s[4]+'</p></article>'+
  '<div class="box"><span class="eyebrow">同业看样　/　虚构示范，非真实客户业绩</span><h3>'+d.x.sheet+'</h3><p>'+story+'</p><p class="line"><b>'+d.handoff+'</b></p></div>'+
+ '<div class="panel"><span class="eyebrow">公开实践　/　'+h(d.reference[0])+'</span><p class="mt">'+h(d.reference[1])+'</p><p class="small line">仅供方法对照，非我方客户案例。　<a target="_blank" rel="noreferrer noopener" href="'+h(d.reference[2])+'">查阅原文 ↗</a></p></div>'+
  '<div class="between"><h3>三个可选智能体</h3><small>按项试用，先选一项</small></div>'+
  d.items.map((x,i)=>'<article class="panel item"><div class="between"><h3>0'+(i+1)+'　'+x.name+'</h3>'+(i===d.pick?'<span class="tag">建议首项</span>':'')+'</div><p class="mt"><b>交给谁　</b>'+x.owner+'</p><p><b>用什么　</b>'+x.input+'</p><p><b>怎么做　</b>'+x.action+'</p><p><b>怎样验　</b>'+x.test+'</p><div class="between line"><b class="price">'+x.price+'</b><span>'+x.days.join('–')+' 个工作日</span></div><small>'+x.task+' 人天</small></article>').join('')+
  '<div class="panel"><h3>先用一版，再按实际反馈改</h3><p class="mt">先拿通用样张给老板亲手改一条标准。获准后由现场实施工程师（FDE）根据第一次使用记录调整，再换一名同事复验。未获相关各方明确同意，不录音、不复用转写。签约、报价和对外联系均由人确认。</p>'+
  '<p class="small">武汉试点预算按一名 FDE 全时投入，资料齐备后，人天 × 3,000 元。含税预算假设，低端按单一模板，上限含例外复测。参考典铭云赛 2026-11-28 标准实施费率 3,000–5,000 元/天的低端，非武汉成交均价。模型增量、差旅、接口与维护另核。</p><small>www.ding.cn/center/791351.html</small><p class="line"><b>下一步　</b>'+d.next+'</p>'+btn('pdf','下载客户版 PDF','primary mt')+'</div>'+archive()+'</div>'+
  '<div class="stack">'+coach(rec.a)+
  '<div class="panel stack"><div class="between"><b>销售跟进</b><span class="tag warn">不进入客户提案</span></div>'+
- '<p id="conclusion">'+(d.noGo?'客户已表明暂缓，请停止主动联络。':d.next)+'</p>'+
+ '<div class="box"><b>'+(d.noGo?'客户暂缓':d.ready?'可以争取首单':'下一步先确认')+'</b><p class="mt" id="conclusion">'+h(d.closeLine)+'</p></div>'+
  (localCoach?'<div>'+btn('advise','请本机后台辅助判断')+'<p class="small">仅发送角色、行业、首项和决策条件枚举。后台调用赛事模型，不发原文或附件。</p><p id="advice" class="small" role="status">'+h(rec.advice||'')+'</p></div>':'')+
  '<label>本次结果<select data-follow="stage">'+stages.map(x=>'<option'+(x===f.stage?' selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
  field('proof','订单凭据摘要（仅本机）','仅记可核对的编号或别名')+
@@ -139,7 +140,7 @@ function proposal(){
  '<label>异议与跟进备注<textarea maxlength="1500" data-follow="note" placeholder="仅销售自己可见">'+h(f.note)+'</textarea></label>'+
  '<small>只有人工核验且填入凭据的已签订单才计入成交。演练不计。没有自动发信、签约或日历操作。</small></div>'+
  '<div class="panel"><h3>常见异议怎么接</h3><details class="mt"><summary>我们已经在用聊天工具</summary><div>可以请您挑一件上次还要亲自盯的事。我们演示怎样让同事接手这条判断，第二次还找得到依据。</div></details><details class="mt"><summary>先给个总价</summary><div>先看一张同业样例，按一项真实流程定边界。三项独立估算，共用工作只计一次，先试后改。</div></details><details class="mt"><summary>能保证回本吗？</summary><div>我可以把投入、验收样本和前后记录方法写清楚。实际效果以您的试点数据为准。</div></details></div>'+fileBox()+
- '<div class="panel"><b>可转交的沟通草稿</b><p class="mt" id="draftMsg">'+(d.noGo?'按您的意愿暂缓，不再主动跟进。':'感谢您说明情况。建议先看'+d.x.sheet+'，优先评估'+d.first.name+'。'+d.next+'试点范围与费用以双方书面确认为准。')+'</p>'+btn('copy','复制草稿','ghost')+'</div></div></div>'
+ '<div class="panel"><b>可转交的沟通草稿</b><p class="mt" id="draftMsg">'+(d.noGo?'按您的意愿暂缓，不再主动跟进。':'感谢您说明情况。建议从一个小试点开始。'+d.pilot+d.next+'试点范围与费用以双方书面确认为准。')+'</p>'+btn('copy','复制草稿','ghost')+'</div></div></div>'
 }
 function paint(scroll=false){
  $('#view').innerHTML=topBar()+(rec.done&&edit<0?proposal():interview());
@@ -176,7 +177,7 @@ async function askCoach(){
  const d=propose(rec.a),idNow=rec.id,out=$('#advice');
  if(!localCoach||!out)return;
  out.textContent='正在请后台核对试点条件…';
- const payload={role:roles.indexOf(d.role),industry:d.industry,priority:d.pick,condition:d.noGo?'stop':d.blocked?'noData':d.low?'budget':(d.direct&&!d.noOwner&&!d.partial&&d.cap!==null)?'authorized':'review'};
+ const payload={role:roles.indexOf(d.role),industry:d.industry,priority:d.pick,condition:d.noGo?'stop':d.blocked?'noData':d.low?'budget':d.ready?'authorized':'review'};
  try{
   const rsp=await fetch('./api/coach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)});
   const o=await rsp.json();if(!rsp.ok)throw Error('unavailable');
