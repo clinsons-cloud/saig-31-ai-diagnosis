@@ -2,6 +2,8 @@
 
 [匿名入口](https://clinsons-cloud.github.io/saig-31-ai-diagnosis/) · [源码仓库](https://github.com/clinsons-cloud/saig-31-ai-diagnosis)
 
+程序依据 [0b5d35a · 2026-12-19 17:47:56 北京时间](https://github.com/clinsons-cloud/saig-31-ai-diagnosis/commit/0b5d35a68a5602908d0bf721085f7705fcd8ef53)。交付仓库 main 补齐了 [验收材料](examples/)，程序、前端、后台和部署脚本与此版本一致。交接时用 `git log -1 --format="%H %ci"` 留下收到的完整版本记录。
+
 ## 启动
 
 1. 交接人核实获准版本。在 GitHub 对应提交页下载完整源码，或用 `git rev-parse HEAD` 记录所在提交。版本和时间以该提交链接为准。不要把旧单文件当作新版入口。
