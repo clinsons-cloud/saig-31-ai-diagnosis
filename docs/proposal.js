@@ -28,22 +28,22 @@ async function makePdf(d,kicker,companyName){
  line('企业 AI 诊断官     /     '+companyName.slice(0,20),44,42,17,'#bbefd7',true)
  line('0'+i+'    /    03',685,42,15,'#bbefd7',true)
  line(title,44,95,31,white,true)
- line(kicker,44,155,15,muted);line('武汉试点估算   ·   2026.12',580,155,15,muted)
- rect(44,1095,732,1,'#b7ccc4');line('内部决策参考     /     需负责人复核，未执行对外操作，不作收益承诺',44,1126,14,muted)
+ line(kicker,44,155,15,muted);line('武汉实施参考   ·   2026.12',580,155,15,muted)
+ rect(44,1095,732,1,'#b7ccc4');line('初步建议     /     具体做法请结合实际记录核对，不作收益承诺',44,1126,14,muted)
  line('SAIG    31',693,1126,14,teal,true)
  }
  function finish(){const jpg=atob(cv.toDataURL('image/jpeg',.94).split(',')[1]);pages.push({jpg,text})}
  const section=(n,label,body)=>{line(label,46,n,18,teal,true);para(body,46,n+30,717,17,27,ink,false,3)};
- page(1,'企业现状与首项试点');
+ page(1,'您关心的问题与我们的建议');
  rect(44,179,732,158,mint);
- line('建议先试   /   '+d.first.name,62,215,22,deep,true);
- line(d.first.price,550,215,18,teal,true);
+ line((d.correction?'待核对的方向':d.facts?'可以先看':'参考方向')+'   /   '+d.first.name,62,215,22,deep,true);
+
  para(d.reason,62,250,690,17,25,ink,false,2);
- line(d.x.label+'    ·    '+d.role+'    ·    '+d.s[3],62,313,16,teal,true);
- section(373,'来电目标   /   问答 2–3',d.evidence.slice(1,3).join(' · ')||'待补充');
- section(493,'当前用法与支持   /   问答 4–5',d.evidence.slice(3,5).join(' · ')||'待核');
- section(613,'最近一笔业务   /   问答 6',d.evidence[5]||'尚待核实具体业务记录');
- section(733,'相近行业演练   ·   虚构情境，不代表客户实绩',d.x.scenario+d.handoff);
+ line(d.x.label+'    ·    '+d.s[3]+'    /    详见第 3 页样张',62,313,16,teal,true);
+ section(373,'目前的业务和做法',d.summary[0]);
+ section(493,'这次值得关注的细节',d.summary[1]);
+ section(613,'您希望解决的问题'+(d.correction?'  ·  需要进一步核对':''),d.summary[2]);
+ section(733,'同行情境示例   ·   虚构材料',d.x.scenario+d.x.demo);
  section(853,'公开实践   /   '+d.reference[0]+'   ·   非我方客户案例',d.reference[1]);
  line(d.reference[2],46,949,14,teal);
  section(993,'建议先看这些经营记录',d.x.metric+'。试用前后按同类业务核对，不预设结果。');
@@ -52,7 +52,7 @@ async function makePdf(d,kicker,companyName){
  d.items.forEach((t,i)=>{
   const y=186+i*292;
   rect(44,y,732,51,i===d.pick?mint:'#f1f5f4');
-  line('0'+(i+1)+'   '+t.name+(i===d.pick?'   ·  首选':''),58,y+33,19,deep,true);
+  line('0'+(i+1)+'   '+t.name+(i===d.pick?'   ·  参考方向':''),58,y+33,19,deep,true);
   line(t.days.join('–')+' 个工作日    '+t.price,484,y+33,16,teal,true);
   para('资料  '+t.input+'    /    '+t.owner,48,y+81,718,16,23,muted,false,2);
   para('使用  '+t.action,48,y+136,718,16,24,ink,false,3);
@@ -60,14 +60,19 @@ async function makePdf(d,kicker,companyName){
   line('工作量    '+t.task+' 人天',48,y+270,15,teal);
  });
  finish();
- page(3,'试用、实施预算与确认事项');
+ page(3,'怎么用起来，费用怎么算');
  section(207,'从通用样张开始',d.s[4]+' 先用通用模板核一件事，再按实际使用中的改动安排现场实施工程师（FDE）调整，换一个人复验。');
- section(342,'资料与权限   /   问答 7',d.blocked?'仅限虚构材料。未取得资料授权，不使用企业原件。':'仅用获准的脱敏样本。录音先征得各方同意，报价、签约与外发由人确认。');
- section(471,'试点条件   /   问答 8–9',d.gate+' 费用均为测算，正式范围与签约权限需双方书面确认。');
- section(606,'预算计算   ·   武汉单项试点', '按一名 FDE 全时投入，资料与授权齐备后每人天按含税预算 3,000 元计算。每项独立估算，低端为单模板，上限含例外复测。审批等待另排。');
+ line(d.x.sheet+'  ·  虚构样张',46,323,18,teal,true);
+ d.example.forEach(([name,value],i)=>{
+  const x=46+(i%2)*365,t=338+Math.floor(i/2)*45;
+  rect(x,t,361,42,i%2?'#f1f5f4':mint);
+  line(name,x+12,t+27,15,teal,true);line(value,x+100,t+27,15,ink);
+ });
+ section(471,'哪些地方需要人来核对','可以先用虚构记录。经许可才使用脱敏业务资料。录音前征得各方同意，报价和对外沟通均由人确认，有疑问的内容单独标注。');
+ section(606,'费用参考   ·   武汉单项实施', '按一名 FDE 全时投入，资料与授权齐备后每人天按含税预算 3,000 元计算。每项独立估算，低端为单模板，上限含例外复测。审批等待另排。');
  section(746,'价格参照与不含项','典铭云赛《中小企业 FDE 服务商报价》2026-11-28，标准实施 3,000–5,000 元/天，取低端。非武汉成交均价。额外用量、差旅、集成和长期维护另估。');
  line('www.ding.cn/center/791351.html',46,857,14,teal);
- section(910,'首项交付与下一步   ·   以双方确认为准',d.scope+'。'+d.next);
+ section(910,'想继续了解时，可以从这里开始',d.scope+'。'+d.next);
  finish()
 
  // 图层保留原样排版，Unicode 文字层供离线检索和复制

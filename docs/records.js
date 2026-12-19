@@ -77,7 +77,8 @@ function base64(buf){
 async function exportPack(record){
  const files=[];
  for(const f of record.files)files.push({name:f.name,sha:f.sha,data:base64(await f.blob.arrayBuffer())});
- const item={...record,files};
+ const {share,...snapshot}=record;
+ const item={...snapshot,files}; // 不在备份里复制报告访问地址或撤销凭据。
  const hash=await hexDigest(new TextEncoder().encode(JSON.stringify(item)));
  saveBlob(new Blob([JSON.stringify({format:'call31-v2',item,hash})],{type:'application/json'}),'本机访谈-'+record.id.slice(0,8)+'.json')
 }
@@ -94,8 +95,14 @@ async function unpack(file){
    files.push(x);
  }
  const follow={};
- for(const k of ['stage','proof','next','time','owner','note'])follow[k]=ok(r.follow?.[k])?r.follow[k]:'';
- follow.checked=false;
- if(follow.stage==='已签订单')follow.stage='待核凭证';
- return {a:r.a,q:r.q,files,follow,draft:r.draft,name:r.name,example:!!r.example,start:r.start,done:!!r.done,finished:Number.isFinite(r.finished)?r.finished:null,version:1,source:ok(r.source)?r.source:''};
+ for(const key of ['note','time','owner','next','stage','proof'])if(ok(r.follow?.[key]))follow[key]=r.follow[key];
+ const record={flow:2,a:r.a,q:r.q,files,follow,draft:r.draft,name:r.name,example:r.example===true,start:r.start,done:r.done===true,finished:Number.isFinite(r.finished)?r.finished:null,version:1,source:ok(r.source)?r.source:''};
+ if(r.flow!==3)return record;
+ if(!Number.isInteger(r.cursor)||r.cursor<0||r.cursor>=10||r.cursor>r.a.length||
+    (r.editing!=null&&(!record.done||!Number.isInteger(r.editing)||r.editing<0||r.editing>=r.a.length))||
+    !r.drafts||Array.isArray(r.drafts)||typeof r.drafts!=='object'||
+    Object.entries(r.drafts).some(([k,v])=>!/^[0-9]$/.test(k)||+k>r.a.length||!ok(v)||v.length>1600))throw Error('草稿位置不完整');
+ if(Array.isArray(r.summary)&&r.summary.length===3&&r.summary.every(t=>ok(t)&&t.length<=100))record.summary=r.summary;
+ if(record.example&&Number.isInteger(r.practice)&&r.practice>=0&&r.practice<3)record.practice=r.practice;
+ return {...record,flow:3,drafts:r.drafts,editing:r.editing??null,cursor:r.cursor};
 }
